@@ -50,38 +50,39 @@ img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none
 
 /* ───────── palco (texto + bandeja) ───────── */
 #palco{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;
-  padding:calc(env(safe-area-inset-top) + 26px) 22px calc(env(safe-area-inset-bottom) + 12px);
+  padding:calc(env(safe-area-inset-top, 0px) + 26px) 22px calc(env(safe-area-inset-bottom, 0px) + 12px);
   pointer-events:none}
-header{text-align:center;max-width:30rem;margin-inline:auto;transition:margin-top .6s var(--ease)}
+header{text-align:center;width:100%;max-width:30rem;min-width:0;margin-inline:auto;transition:margin-top .6s var(--ease)}
 .kicker{
-  font-family:Cinzel,Georgia,serif;font-size:.63rem;letter-spacing:.34em;text-transform:uppercase;
-  color:var(--ouro);display:flex;align-items:center;gap:.9em;justify-content:center;white-space:nowrap
+  font-family:Cinzel,Georgia,serif;font-size:clamp(.55rem,2.6vw,.63rem);letter-spacing:.3em;
+  text-transform:uppercase;color:var(--ouro);display:flex;align-items:center;gap:.9em;
+  justify-content:center;white-space:nowrap;max-width:100%
 }
-.kicker::before,.kicker::after{content:"";height:1px;width:clamp(18px,8vw,54px);
+.kicker::before,.kicker::after{content:"";height:1px;flex:0 1 auto;width:clamp(14px,7vw,54px);
   background:linear-gradient(90deg,transparent,var(--ouro-fraco),var(--ouro))}
 .kicker::after{background:linear-gradient(90deg,var(--ouro),var(--ouro-fraco),transparent)}
 h1{
   font-family:Cinzel,Georgia,serif;font-weight:500;font-size:clamp(1.22rem,6.1vw,1.72rem);
-  line-height:1.28;margin-top:.72rem;letter-spacing:.012em;
+  line-height:1.26;margin-top:.72rem;letter-spacing:.012em;text-wrap:balance;
   text-shadow:0 2px 18px rgba(0,0,0,.6)
 }
 h1 em{
   font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;
-  color:var(--ouro-claro);font-size:1.16em;letter-spacing:0
+  color:var(--ouro-claro);font-size:1.16em;letter-spacing:0;white-space:nowrap
 }
 .guia{
   margin-top:1.05rem;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;
   color:rgba(236,226,242,.62);transition:opacity .45s ease
 }
 .guia .ponto{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--ouro);
-  vertical-align:middle;margin:0 .7em 2px;animation:pulsa 2.6s ease-in-out infinite}
+  vertical-align:middle;margin:0 .8em 2px 0;animation:pulsa 2.6s ease-in-out infinite}
 @keyframes pulsa{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
 
 /* ───────── bandeja das cartas já lidas ───────── */
 #rodape{margin-top:auto;pointer-events:auto}
 #bandeja{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 2px 12px;pointer-events:none}
 .slot{width:38px;aspect-ratio:.7074;display:block}
-.carta.mini{pointer-events:auto;z-index:18}
+.carta.mini{pointer-events:auto;z-index:18;--sombra:0}
 .carta.mini .face{border-radius:3px;box-shadow:0 14px 34px rgba(8,3,14,.5)}
 .carta.mini .face{opacity:.8;transition:opacity .35s ease}
 .carta.mini:active .face{opacity:1}
@@ -109,7 +110,8 @@ h1 em{
 .carta.entrando{transition:transform .9s var(--ease-carta),opacity .5s ease}
 .carta.ativa{z-index:30;transition:transform .78s var(--ease-carta)}
 .carta.alta{transform:translateY(-26px) var(--t,none);transition:transform .34s var(--ease)}
-.carta.alta .face{box-shadow:0 20px 42px rgba(8,3,14,.7),0 0 22px rgba(217,174,82,.28),0 1px 0 rgba(242,221,162,.4) inset}
+.carta.alta{--sombra:0}
+.carta.alta .face{box-shadow:-6px 10px 30px rgba(5,1,9,.85),0 0 26px rgba(217,174,82,.34),0 0 0 1px rgba(242,221,162,.6) inset}
 .pivo{
   position:absolute;inset:0;transform-style:preserve-3d;
   transition:transform .85s cubic-bezier(.72,.02,.26,1)
@@ -118,9 +120,14 @@ h1 em{
 .face{
   position:absolute;inset:0;border-radius:7px;overflow:hidden;
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  box-shadow:0 10px 26px rgba(8,3,14,.62),0 0 0 1px rgba(217,174,82,.32) inset
+  box-shadow:-9px 4px 15px rgba(5,1,9,.9),0 0 0 1px rgba(217,174,82,.5) inset
+}
+.face::after{                      /* cartas mais ao fundo do leque ficam mais escuras */
+  content:"";position:absolute;inset:0;border-radius:7px;
+  background:rgba(6,2,10,var(--sombra,0));transition:background .45s ease
 }
 .face.frente{transform:rotateY(180deg)}
+.carta.ativa .face{box-shadow:0 26px 60px rgba(4,1,8,.8),0 0 0 1px rgba(217,174,82,.42) inset}
 .brilho{
   position:absolute;inset:0;border-radius:7px;pointer-events:none;opacity:0;
   background:linear-gradient(104deg,transparent 32%,rgba(255,240,205,.5) 48%,rgba(255,255,255,.78) 51%,rgba(255,240,205,.4) 55%,transparent 70%);
@@ -139,7 +146,7 @@ h1 em{
 #leitura{
   position:absolute;left:0;right:0;bottom:0;z-index:25;
   display:flex;flex-direction:column;align-items:center;
-  padding:0 24px calc(env(safe-area-inset-bottom) + 16px);
+  padding:0 24px calc(env(safe-area-inset-bottom, 0px) + 16px);
   overflow-y:auto;overscroll-behavior:contain;pointer-events:none;visibility:hidden
 }
 #mesa.lendo #leitura{pointer-events:auto;visibility:visible}
@@ -148,7 +155,9 @@ h1 em{
 #mesa.aberta #leitura .linha:nth-child(1){transition-delay:.06s}
 #mesa.aberta #leitura .linha:nth-child(2){transition-delay:.13s}
 #mesa.aberta #leitura .linha:nth-child(3){transition-delay:.2s}
-#mesa.aberta #leitura .linha:nth-child(4){transition-delay:.3s}
+#mesa.aberta #leitura .linha:nth-child(4){transition-delay:.27s}
+#mesa.aberta #leitura .linha:nth-child(5){transition-delay:.34s}
+#mesa.aberta #leitura .linha:nth-child(6){transition-delay:.44s}
 #leitura h2{
   font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(1.02rem,4.9vw,1.3rem);
   letter-spacing:.07em;text-transform:uppercase;text-align:center;color:var(--ouro-claro);
@@ -165,6 +174,11 @@ h1 em{
 #leitura .texto{
   margin-top:.95rem;font-size:clamp(.88rem,3.9vw,1rem);line-height:1.62;text-align:center;
   color:rgba(236,226,242,.88);max-width:34rem;text-wrap:pretty
+}
+#leitura .temas{
+  margin-top:1.15rem;font-size:.63rem;letter-spacing:.1em;line-height:1.95;
+  text-transform:uppercase;text-align:center;color:rgba(217,174,82,.74);
+  max-width:25rem;text-wrap:pretty
 }
 #fechar{
   margin-top:1.25rem;background:none;border:1px solid var(--ouro-fraco);color:var(--ouro-claro);
@@ -195,8 +209,9 @@ h1 em{
 #final a:active,#final button:active{transform:scale(.97)}
 
 @media (max-height:620px){               /* telas curtas: aperta o miolo da leitura */
-  .regua{margin:.55rem 0 .5rem}
-  #leitura .texto{margin-top:.65rem;line-height:1.5}
+  .regua{margin:.5rem 0 .45rem}
+  #leitura .texto{margin-top:.6rem;line-height:1.5}
+  #leitura .temas{margin-top:.75rem;line-height:1.7}
   #fechar{margin-top:.9rem;padding:.75em 2em}
 }
 @media (prefers-reduced-motion:reduce){
@@ -211,9 +226,9 @@ h1 em{
 
 <div id="palco">
   <header>
-    <p class="kicker">Tarô do Curso de Comunicação</p>
+    <p class="kicker">UTFPR &middot; Comunicação</p>
     <h1>Venha saber <em>o que se aprende</em> no curso de Comunicação</h1>
-    <p class="guia" id="guia">Deslize e escolha uma carta<span class="ponto"></span>UTFPR</p>
+    <p class="guia" id="guia"><span class="ponto"></span>Deslize e escolha uma carta</p>
   </header>
   <div id="rodape">
     <div id="bandeja" aria-label="Cartas já reveladas"></div>
@@ -228,10 +243,9 @@ h1 em{
     <h2 class="linha" id="l-nome"></h2>
     <div class="linha regua"><span></span></div>
     <p class="linha verso" id="l-verso"></p>
-    <div class="linha">
-      <p class="texto" id="l-texto"></p>
-      <div style="text-align:center"><button id="fechar">Fechar</button></div>
-    </div>
+    <p class="linha texto" id="l-texto"></p>
+    <p class="linha temas" id="l-temas"></p>
+    <div class="linha"><button id="fechar">Fechar</button></div>
   </section>
 </div>
 

@@ -45,8 +45,8 @@ function montar(){
     el.setAttribute('aria-label', 'Virar uma carta');
     el.innerHTML =
       '<div class="pivo">' +
-        '<img class="face" src="assets/cartas/verso.webp" alt="">' +
-        '<img class="face frente" alt="" decoding="async">' +
+        '<span class="face"><img src="assets/cartas/verso.webp" alt=""></span>' +
+        '<span class="face frente"><img alt="" decoding="async"></span>' +
         '<span class="brilho"></span>' +
       '</div>';
     el.dados = dados;
@@ -91,20 +91,32 @@ function medir(){
 
   const rodape = document.getElementById('rodape').getBoundingClientRect();
   const base = Math.min(rodape.top - 12, innerHeight * 0.97);
-  L = { w, h, R, abertura, left: (innerWidth - w) / 2, top: base - queda };
+  L = { w, h, R, abertura, left: (innerWidth - w) / 2, top: base - queda, desloc: h * 0.44 };
   baralho.forEach(c => { c.style.top = L.top + 'px'; c.style.height = h + 'px'; });
 
   /* o título flutua no vão entre o topo e o leque, em vez de ficar colado em cima */
   const cab = document.querySelector('header');
   cab.style.marginTop = '0px';
-  const vao = L.top - 26 - cab.getBoundingClientRect().bottom;
+  const vao = L.top - L.desloc - 22 - cab.getBoundingClientRect().bottom;
   cab.style.marginTop = Math.max(0, vao * 0.42) + 'px';
 
   const heroW = Math.min(innerWidth * 0.74, 300, innerHeight * 0.27);
   L.heroH = heroW / RAZAO;
   L.heroS = heroW / w;
-  L.heroV = { x: innerWidth / 2, y: innerHeight * 0.075 + L.heroH / 2 };
+  L.heroV = { x: innerWidth / 2, y: innerHeight * 0.062 + L.heroH / 2 };
   leitura.style.top = (L.heroV.y + L.heroH / 2 + 14) + 'px';
+}
+
+/* a carta aberta encolhe o quanto for preciso pro texto daquela carta caber
+   sem rolagem — o que mudou foi a tela ou o tamanho do texto, não o layout */
+function ajustarHero(){
+  const sobra = leitura.scrollHeight - leitura.clientHeight;
+  if (sobra <= 0) return;
+  const nova = Math.max(L.heroH - sobra - 6, innerHeight * 0.18);
+  L.heroS *= nova / L.heroH;
+  L.heroH  = nova;
+  L.heroV.y = innerHeight * 0.05 + nova / 2;
+  leitura.style.top = (L.heroV.y + nova / 2 + 12) + 'px';
 }
 
 /* transform que leva o centro da carta ao ponto v, com escala s e giro 0 */
@@ -116,14 +128,27 @@ function levar(v, s){
   return `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(0deg) scale(${s.toFixed(4)})`;
 }
 
+function arco(cartas, subir, z, desvio = 0){
+  const n = cartas.length;
+  const passo = Math.min(9, 2 * L.abertura / Math.max(1, n - 1));
+  cartas.forEach((c, i) => {
+    c.style.zIndex = z + i;
+    c.style.setProperty('--sombra', (0.5 * (1 - i / Math.max(1, n - 1)) + (subir ? 0.16 : 0)).toFixed(3));
+    c.style.setProperty('--t',
+      `translate(0px, ${-subir}px) rotate(${((i - (n - 1) / 2) * passo + desvio).toFixed(2)}deg)`);
+  });
+}
+
 function posicionar(){
   const leque = baralho.filter(c => !lidas.includes(c));
-  const n = leque.length;
-  const passo = Math.min(8, 2 * L.abertura / Math.max(1, n - 1));
-  leque.forEach((c, i) => {
-    c.style.zIndex = 1 + i;
-    c.style.setProperty('--t', `rotate(${((i - (n - 1) / 2) * passo).toFixed(2)}deg)`);
-  });
+  if (leque.length > 8){                     // muita carta num arco só não se distingue
+    const corte = Math.ceil(leque.length / 2);
+    const passo = 2 * L.abertura / Math.max(1, corte - 1);
+    arco(leque.slice(0, corte), L.desloc, 1, passo / 2); // arco de trás: mais alto, mais escuro, meio passo deslocado
+    arco(leque.slice(corte), 0, 9);           // arco da frente
+  } else {
+    arco(leque, 0, 1);
+  }
   lidas.forEach((c, i) => {
     const slot = bandeja.children[i];
     if (!slot) return;
@@ -138,16 +163,19 @@ async function abrir(el){
   if (ativa) return;
   ativa = el;
   const d = el.dados;
-  const frente = el.querySelector('.frente');
+  const frente = el.querySelector('.frente img');
   if (!frente.src) frente.src = `assets/cartas/${d.id}.webp`;
 
   document.getElementById('l-nome').textContent  = d.nome;
   document.getElementById('l-verso').textContent = d.verso;
   document.getElementById('l-texto').textContent = d.texto;
+  document.getElementById('l-temas').textContent = d.temas;
 
   medir();
+  ajustarHero();
   el.classList.add('ativa');
   el.style.zIndex = 30;
+  el.style.setProperty('--sombra', 0);
   el.style.setProperty('--t', levar(L.heroV, L.heroS));
   mesa.classList.add('lendo');
   palco.inert = true;
@@ -207,7 +235,9 @@ function placar(){
     : n === 1 ? '1 carta revelada de 16'
     : `${n} cartas reveladas de ${t}`;
   barra.style.width = (n / t * 100) + '%';
-  guia.firstChild.textContent = n === 0 ? 'Deslize e escolha uma carta' : 'Escolha outra carta';
+  guia.lastChild.textContent = n === 0 ? 'Deslize e escolha uma carta'
+    : n === t ? 'Você tirou todas as cartas'
+    : `Escolha outra — faltam ${t - n}`;
 }
 
 /* ── escolher deslizando o dedo pelo leque ───────────────────── */
