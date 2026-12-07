@@ -60,5 +60,8 @@ senão ninguém escaneia.
   (até um certo ponto: acima de ~6 linhas em tela pequena, o painel rola).
 - As frentes das cartas só baixam quando precisam (a primeira tela carrega ~130 KB).
 - Respeita `prefers-reduced-motion`.
-- Fonte Cinzel vem do Google Fonts; se o wi-fi do câmpus falhar, cai para uma
-  serifada do sistema sem quebrar o layout.
+- Tipografia: **Rye** nos títulos (tipo de madeira vitoriano, a mesma família
+  de letra das cartas), **Spectral** no corpo e nos rótulos em caixa-alta, e
+  **Cormorant Infant** itálico nas frases de efeito. Vêm do Google Fonts; se o
+  wi-fi do câmpus falhar, caem para serifadas do sistema sem quebrar o layout.
+- Nenhum travessão em texto visível.
