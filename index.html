@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarô do Curso de Comunicação — UTFPR</title>
+<meta name="description" content="Escolha uma carta e descubra o que se aprende no curso de Comunicação da UTFPR.">
+<meta name="theme-color" content="#1b1026">
+<link rel="icon" href="assets/cartas/verso.webp">
+<link rel="preload" as="image" href="assets/cartas/verso.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<style>
+:root{
+  --roxo:#1b1026; --roxo-2:#2c1b3e;
+  --ouro:#d9ae52; --ouro-claro:#f2dda2; --ouro-fraco:rgba(217,174,82,.34);
+  --papel:#ece2f2;
+  --cw:min(34vw,128px);              /* largura da carta no leque */
+  --ch:calc(var(--cw)/0.7074);
+  --ease:cubic-bezier(.2,.9,.24,1);
+  --ease-carta:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:var(--roxo); color:var(--papel);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overflow:hidden; overscroll-behavior:none; -webkit-user-select:none; user-select:none;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;pointer-events:none}
+
+/* ───────── fundo ───────── */
+#fundo{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--roxo)}
+#fundo img{
+  position:absolute;inset:-6%;width:112%;height:112%;
+  animation:deriva 46s var(--ease) infinite alternate;
+  opacity:0;transition:opacity 1.4s ease
+}
+#fundo img.pronta{opacity:1}
+@keyframes deriva{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2%,-1.5%,0)}}
+#fundo::after{            /* vinheta + grão */
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(118% 76% at 50% 22%,transparent 18%,rgba(18,9,28,.55) 66%,rgba(13,6,20,.9) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  background-size:auto,160px 160px;
+  mix-blend-mode:normal;opacity:.96;pointer-events:none
+}
+
+/* ───────── palco (texto + bandeja) ───────── */
+#palco{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 26px) 22px calc(env(safe-area-inset-bottom) + 12px);
+  pointer-events:none}
+header{text-align:center;max-width:30rem;margin-inline:auto;transition:margin-top .6s var(--ease)}
+.kicker{
+  font-family:Cinzel,Georgia,serif;font-size:.63rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--ouro);display:flex;align-items:center;gap:.9em;justify-content:center;white-space:nowrap
+}
+.kicker::before,.kicker::after{content:"";height:1px;width:clamp(18px,8vw,54px);
+  background:linear-gradient(90deg,transparent,var(--ouro-fraco),var(--ouro))}
+.kicker::after{background:linear-gradient(90deg,var(--ouro),var(--ouro-fraco),transparent)}
+h1{
+  font-family:Cinzel,Georgia,serif;font-weight:500;font-size:clamp(1.22rem,6.1vw,1.72rem);
+  line-height:1.28;margin-top:.72rem;letter-spacing:.012em;
+  text-shadow:0 2px 18px rgba(0,0,0,.6)
+}
+h1 em{
+  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;
+  color:var(--ouro-claro);font-size:1.16em;letter-spacing:0
+}
+.guia{
+  margin-top:1.05rem;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(236,226,242,.62);transition:opacity .45s ease
+}
+.guia .ponto{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--ouro);
+  vertical-align:middle;margin:0 .7em 2px;animation:pulsa 2.6s ease-in-out infinite}
+@keyframes pulsa{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+
+/* ───────── bandeja das cartas já lidas ───────── */
+#rodape{margin-top:auto;pointer-events:auto}
+#bandeja{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 2px 12px;pointer-events:none}
+.slot{width:38px;aspect-ratio:.7074;display:block}
+.carta.mini{pointer-events:auto;z-index:18}
+.carta.mini .face{border-radius:3px;box-shadow:0 14px 34px rgba(8,3,14,.5)}
+.carta.mini .face{opacity:.8;transition:opacity .35s ease}
+.carta.mini:active .face{opacity:1}
+#contador{
+  text-align:center;font-family:Cinzel,Georgia,serif;font-size:.62rem;letter-spacing:.3em;
+  text-transform:uppercase;color:rgba(217,174,82,.8)
+}
+#barra{width:min(220px,62vw);height:1px;margin:9px auto 0;background:rgba(236,226,242,.14);position:relative}
+#barra i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--ouro-fraco),var(--ouro-claro));
+  width:0;transition:width .8s var(--ease)}
+
+/* ───────── mesa: cartas, véu e leitura ───────── */
+#mesa{position:fixed;inset:0;z-index:40;pointer-events:none}
+
+.carta{
+  position:absolute;left:50%;margin-left:calc(var(--cw)/-2);
+  width:var(--cw);height:var(--ch);
+  border:0;padding:0;background:none;cursor:pointer;pointer-events:auto;touch-action:none;
+  transform-origin:50% 260%;
+  transform:var(--t,none);
+  perspective:1100px;
+  transition:transform .72s var(--ease-carta),opacity .4s ease;
+  will-change:transform
+}
+.carta.entrando{transition:transform .9s var(--ease-carta),opacity .5s ease}
+.carta.ativa{z-index:30;transition:transform .78s var(--ease-carta)}
+.carta.alta{transform:translateY(-26px) var(--t,none);transition:transform .34s var(--ease)}
+.carta.alta .face{box-shadow:0 20px 42px rgba(8,3,14,.7),0 0 22px rgba(217,174,82,.28),0 1px 0 rgba(242,221,162,.4) inset}
+.pivo{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.72,.02,.26,1)
+}
+.pivo.virada{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;border-radius:7px;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 10px 26px rgba(8,3,14,.62),0 0 0 1px rgba(217,174,82,.32) inset
+}
+.face.frente{transform:rotateY(180deg)}
+.brilho{
+  position:absolute;inset:0;border-radius:7px;pointer-events:none;opacity:0;
+  background:linear-gradient(104deg,transparent 32%,rgba(255,240,205,.5) 48%,rgba(255,255,255,.78) 51%,rgba(255,240,205,.4) 55%,transparent 70%);
+  transform:translateX(-60%)
+}
+#mesa.lendo .carta:not(.ativa){transform:translateY(54px) var(--t,none);opacity:.18;pointer-events:none}
+
+#veu{
+  position:absolute;inset:0;z-index:20;opacity:0;pointer-events:none;
+  background:radial-gradient(90% 60% at 50% 30%,rgba(27,16,38,.86),rgba(8,4,13,.975) 68%);
+  backdrop-filter:blur(3px) saturate(.8);-webkit-backdrop-filter:blur(3px) saturate(.8);
+  transition:opacity .55s ease
+}
+#mesa.lendo #veu{opacity:1;pointer-events:auto}
+
+#leitura{
+  position:absolute;left:0;right:0;bottom:0;z-index:25;
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 24px calc(env(safe-area-inset-bottom) + 16px);
+  overflow-y:auto;overscroll-behavior:contain;pointer-events:none;visibility:hidden
+}
+#mesa.lendo #leitura{pointer-events:auto;visibility:visible}
+#leitura .linha{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .66s var(--ease)}
+#mesa.aberta #leitura .linha{opacity:1;transform:none}
+#mesa.aberta #leitura .linha:nth-child(1){transition-delay:.06s}
+#mesa.aberta #leitura .linha:nth-child(2){transition-delay:.13s}
+#mesa.aberta #leitura .linha:nth-child(3){transition-delay:.2s}
+#mesa.aberta #leitura .linha:nth-child(4){transition-delay:.3s}
+#leitura h2{
+  font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(1.02rem,4.9vw,1.3rem);
+  letter-spacing:.07em;text-transform:uppercase;text-align:center;color:var(--ouro-claro);
+  text-wrap:balance
+}
+.regua{display:flex;align-items:center;gap:.8em;margin:.8rem 0 .75rem;width:min(260px,70vw)}
+.regua::before,.regua::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ouro-fraco))}
+.regua::after{background:linear-gradient(90deg,var(--ouro-fraco),transparent)}
+.regua span{width:5px;height:5px;background:var(--ouro);transform:rotate(45deg)}
+#leitura .verso{
+  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.05rem,5vw,1.3rem);
+  color:var(--ouro);text-align:center;line-height:1.35;text-wrap:balance
+}
+#leitura .texto{
+  margin-top:.95rem;font-size:clamp(.88rem,3.9vw,1rem);line-height:1.62;text-align:center;
+  color:rgba(236,226,242,.88);max-width:34rem;text-wrap:pretty
+}
+#fechar{
+  margin-top:1.25rem;background:none;border:1px solid var(--ouro-fraco);color:var(--ouro-claro);
+  font-family:Cinzel,Georgia,serif;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;
+  padding:.85em 2.2em;border-radius:2px;cursor:pointer;position:relative;overflow:hidden;
+  transition:border-color .3s ease,color .3s ease,transform .18s var(--ease)
+}
+#fechar:active{transform:scale(.96);border-color:var(--ouro);color:#fff}
+
+/* ───────── final ───────── */
+#final{
+  position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;padding:30px 28px;gap:0;
+  background:radial-gradient(80% 55% at 50% 42%,rgba(44,27,62,.9),rgba(10,5,16,.97) 70%);
+  opacity:0;pointer-events:none;transition:opacity .7s ease
+}
+#final.ver{opacity:1;pointer-events:auto}
+#final h2{font-family:Cinzel,Georgia,serif;font-weight:500;font-size:clamp(1.2rem,6vw,1.65rem);
+  line-height:1.32;color:var(--papel);text-wrap:balance}
+#final p{margin-top:1rem;font-size:.95rem;line-height:1.6;color:rgba(236,226,242,.8);max-width:26rem}
+#final .acoes{display:flex;flex-direction:column;gap:.9rem;margin-top:2rem;width:min(300px,82vw)}
+#final a,#final button{
+  font-family:Cinzel,Georgia,serif;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;
+  padding:1.05em 1.4em;border-radius:2px;text-decoration:none;cursor:pointer;transition:transform .18s var(--ease)
+}
+#final a{background:linear-gradient(180deg,var(--ouro-claro),var(--ouro));color:#241533;border:0;font-weight:600}
+#final button{background:none;border:1px solid var(--ouro-fraco);color:var(--ouro-claro)}
+#final a:active,#final button:active{transform:scale(.97)}
+
+@media (max-height:620px){               /* telas curtas: aperta o miolo da leitura */
+  .regua{margin:.55rem 0 .5rem}
+  #leitura .texto{margin-top:.65rem;line-height:1.5}
+  #fechar{margin-top:.9rem;padding:.75em 2em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.12s!important}
+}
+</style>
+</head>
+<body>
+
+<div id="fundo"><img src="assets/fundo.webp" alt="" aria-hidden="true" onload="this.classList.add('pronta')"></div>
+
+<div id="palco">
+  <header>
+    <p class="kicker">Tarô do Curso de Comunicação</p>
+    <h1>Venha saber <em>o que se aprende</em> no curso de Comunicação</h1>
+    <p class="guia" id="guia">Deslize e escolha uma carta<span class="ponto"></span>UTFPR</p>
+  </header>
+  <div id="rodape">
+    <div id="bandeja" aria-label="Cartas já reveladas"></div>
+    <p id="contador">Nenhuma carta revelada</p>
+    <div id="barra"><i></i></div>
+  </div>
+</div>
+
+<div id="mesa">
+  <div id="veu"></div>
+  <section id="leitura" role="dialog" aria-modal="true" aria-labelledby="l-nome">
+    <h2 class="linha" id="l-nome"></h2>
+    <div class="linha regua"><span></span></div>
+    <p class="linha verso" id="l-verso"></p>
+    <div class="linha">
+      <p class="texto" id="l-texto"></p>
+      <div style="text-align:center"><button id="fechar">Fechar</button></div>
+    </div>
+  </section>
+</div>
+
+<div id="final">
+  <h2>Dezesseis cartas,<br>um curso inteiro.</h2>
+  <p>Isso é só uma parte do que se estuda em Comunicação na UTFPR. O resto a gente te conta pessoalmente.</p>
+  <div class="acoes">
+    <a id="cta" href="#" target="_blank" rel="noopener">Conhecer o curso</a>
+    <button id="denovo">Embaralhar de novo</button>
+  </div>
+</div>
+
+<script src="cartas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
