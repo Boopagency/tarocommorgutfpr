@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tarô do Curso de Comunicação — UTFPR</title>
-<meta name="description" content="Escolha uma carta e descubra o que se aprende no curso de Comunicação da UTFPR.">
+<title>Tarô do Curso de Comunicação Organizacional · UTFPR</title>
+<meta name="description" content="Escolha uma carta e descubra o que se aprende no curso de Comunicação Organizacional da UTFPR.">
 <meta name="theme-color" content="#1b1026">
 <link rel="icon" href="assets/cartas/verso.webp">
 <link rel="preload" as="image" href="assets/cartas/verso.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Cormorant+Infant:ital,wght@1,300;1,400&family=Spectral:wght@300;400;500&display=swap">
 <style>
 :root{
   --roxo:#1b1026; --roxo-2:#2c1b3e;
@@ -17,6 +18,9 @@
   --papel:#ece2f2;
   --cw:min(34vw,128px);              /* largura da carta no leque */
   --ch:calc(var(--cw)/0.7074);
+  --titulo:"Bodoni Moda",Didot,"Playfair Display",Georgia,serif;
+  --corpo:Spectral,Georgia,"Times New Roman",serif;
+  --mao:"Cormorant Infant",Georgia,serif;
   --ease:cubic-bezier(.2,.9,.24,1);
   --ease-carta:cubic-bezier(.16,1,.3,1);
 }
@@ -24,7 +28,7 @@
 html,body{height:100%}
 body{
   background:var(--roxo); color:var(--papel);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-family:var(--corpo);
   overflow:hidden; overscroll-behavior:none; -webkit-user-select:none; user-select:none;
   text-rendering:optimizeLegibility;
 }
@@ -54,24 +58,26 @@ img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none
   pointer-events:none}
 header{text-align:center;width:100%;max-width:30rem;min-width:0;margin-inline:auto;transition:margin-top .6s var(--ease)}
 .kicker{
-  font-family:Cinzel,Georgia,serif;font-size:clamp(.55rem,2.6vw,.63rem);letter-spacing:.3em;
-  text-transform:uppercase;color:var(--ouro);display:flex;align-items:center;gap:.9em;
+  font-family:var(--titulo);font-weight:600;font-size:clamp(.58rem,2.7vw,.68rem);letter-spacing:.32em;
+  text-transform:uppercase;color:var(--ouro);display:flex;align-items:center;gap:.95em;
   justify-content:center;white-space:nowrap;max-width:100%
 }
 .kicker::before,.kicker::after{content:"";height:1px;flex:0 1 auto;width:clamp(14px,7vw,54px);
   background:linear-gradient(90deg,transparent,var(--ouro-fraco),var(--ouro))}
 .kicker::after{background:linear-gradient(90deg,var(--ouro),var(--ouro-fraco),transparent)}
 h1{
-  font-family:Cinzel,Georgia,serif;font-weight:500;font-size:clamp(1.22rem,6.1vw,1.72rem);
-  line-height:1.26;margin-top:.72rem;letter-spacing:.012em;text-wrap:balance;
+  font-family:var(--titulo);font-weight:500;font-size:clamp(1.14rem,6.05vw,1.86rem);
+  line-height:1.2;margin-top:.8rem;letter-spacing:-.005em;text-wrap:balance;
   text-shadow:0 2px 18px rgba(0,0,0,.6)
 }
+h1 b{font-weight:inherit;white-space:nowrap}
 h1 em{
-  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;
-  color:var(--ouro-claro);font-size:1.16em;letter-spacing:0;white-space:nowrap
+  font-family:var(--mao);font-style:italic;font-weight:400;
+  color:var(--ouro-claro);font-size:1.24em;letter-spacing:.01em;white-space:nowrap
 }
 .guia{
-  margin-top:1.05rem;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;
+  margin-top:1.15rem;font-family:var(--corpo);font-weight:400;font-size:.68rem;
+  letter-spacing:.24em;text-transform:uppercase;
   color:rgba(236,226,242,.62);transition:opacity .45s ease
 }
 .guia .ponto{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--ouro);
@@ -87,7 +93,7 @@ h1 em{
 .carta.mini .face{opacity:.8;transition:opacity .35s ease}
 .carta.mini:active .face{opacity:1}
 #contador{
-  text-align:center;font-family:Cinzel,Georgia,serif;font-size:.62rem;letter-spacing:.3em;
+  text-align:center;font-family:var(--titulo);font-weight:600;font-size:.63rem;letter-spacing:.3em;
   text-transform:uppercase;color:rgba(217,174,82,.8)
 }
 #barra{width:min(220px,62vw);height:1px;margin:9px auto 0;background:rgba(236,226,242,.14);position:relative}
@@ -159,8 +165,8 @@ h1 em{
 #mesa.aberta #leitura .linha:nth-child(5){transition-delay:.34s}
 #mesa.aberta #leitura .linha:nth-child(6){transition-delay:.44s}
 #leitura h2{
-  font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(1.02rem,4.9vw,1.3rem);
-  letter-spacing:.07em;text-transform:uppercase;text-align:center;color:var(--ouro-claro);
+  font-family:var(--titulo);font-weight:600;font-size:clamp(1.06rem,5.1vw,1.38rem);
+  letter-spacing:.09em;text-transform:uppercase;text-align:center;color:var(--ouro-claro);
   text-wrap:balance
 }
 .regua{display:flex;align-items:center;gap:.8em;margin:.8rem 0 .75rem;width:min(260px,70vw)}
@@ -168,22 +174,23 @@ h1 em{
 .regua::after{background:linear-gradient(90deg,var(--ouro-fraco),transparent)}
 .regua span{width:5px;height:5px;background:var(--ouro);transform:rotate(45deg)}
 #leitura .verso{
-  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.05rem,5vw,1.3rem);
-  color:var(--ouro);text-align:center;line-height:1.35;text-wrap:balance
+  font-family:var(--mao);font-style:italic;font-weight:400;font-size:clamp(1.14rem,5.4vw,1.42rem);
+  color:var(--ouro);text-align:center;line-height:1.3;text-wrap:balance
 }
 #leitura .texto{
-  margin-top:.95rem;font-size:clamp(.88rem,3.9vw,1rem);line-height:1.62;text-align:center;
-  color:rgba(236,226,242,.88);max-width:34rem;text-wrap:pretty
+  margin-top:1rem;font-family:var(--corpo);font-weight:300;font-size:clamp(.92rem,4.1vw,1.04rem);
+  line-height:1.65;text-align:center;color:rgba(239,231,245,.93);max-width:33rem;text-wrap:pretty
 }
 #leitura .temas{
-  margin-top:1.15rem;font-size:.63rem;letter-spacing:.1em;line-height:1.95;
-  text-transform:uppercase;text-align:center;color:rgba(217,174,82,.74);
+  margin-top:1.25rem;font-family:var(--titulo);font-weight:500;font-size:.58rem;
+  letter-spacing:.14em;line-height:2.05;text-transform:uppercase;text-align:center;
+  color:rgba(217,174,82,.66);
   max-width:25rem;text-wrap:pretty
 }
 #fechar{
   margin-top:1.25rem;background:none;border:1px solid var(--ouro-fraco);color:var(--ouro-claro);
-  font-family:Cinzel,Georgia,serif;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;
-  padding:.85em 2.2em;border-radius:2px;cursor:pointer;position:relative;overflow:hidden;
+  font-family:var(--titulo);font-weight:600;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;
+  padding:.9em 2.3em;border-radius:2px;cursor:pointer;position:relative;overflow:hidden;
   transition:border-color .3s ease,color .3s ease,transform .18s var(--ease)
 }
 #fechar:active{transform:scale(.96);border-color:var(--ouro);color:#fff}
@@ -196,13 +203,14 @@ h1 em{
   opacity:0;pointer-events:none;transition:opacity .7s ease
 }
 #final.ver{opacity:1;pointer-events:auto}
-#final h2{font-family:Cinzel,Georgia,serif;font-weight:500;font-size:clamp(1.2rem,6vw,1.65rem);
-  line-height:1.32;color:var(--papel);text-wrap:balance}
-#final p{margin-top:1rem;font-size:.95rem;line-height:1.6;color:rgba(236,226,242,.8);max-width:26rem}
+#final h2{font-family:var(--titulo);font-weight:500;font-size:clamp(1.28rem,6.3vw,1.78rem);
+  line-height:1.24;color:var(--papel);text-wrap:balance}
+#final p{margin-top:1.1rem;font-family:var(--corpo);font-weight:300;font-size:.98rem;
+  line-height:1.62;color:rgba(239,231,245,.86);max-width:26rem}
 #final .acoes{display:flex;flex-direction:column;gap:.9rem;margin-top:2rem;width:min(300px,82vw)}
 #final a,#final button{
-  font-family:Cinzel,Georgia,serif;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;
-  padding:1.05em 1.4em;border-radius:2px;text-decoration:none;cursor:pointer;transition:transform .18s var(--ease)
+  font-family:var(--titulo);font-weight:600;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;
+  padding:1.1em 1.4em;border-radius:2px;text-decoration:none;cursor:pointer;transition:transform .18s var(--ease)
 }
 #final a{background:linear-gradient(180deg,var(--ouro-claro),var(--ouro));color:#241533;border:0;font-weight:600}
 #final button{background:none;border:1px solid var(--ouro-fraco);color:var(--ouro-claro)}
@@ -226,8 +234,8 @@ h1 em{
 
 <div id="palco">
   <header>
-    <p class="kicker">UTFPR &middot; Comunicação</p>
-    <h1>Venha saber <em>o que se aprende</em> no curso de Comunicação</h1>
+    <p class="kicker">UTFPR &middot; Curitiba</p>
+    <h1>Venha saber <em>o que se aprende</em> no curso de <b>Comunicação Organizacional</b></h1>
     <p class="guia" id="guia"><span class="ponto"></span>Deslize e escolha uma carta</p>
   </header>
   <div id="rodape">
@@ -251,7 +259,7 @@ h1 em{
 
 <div id="final">
   <h2>Dezesseis cartas,<br>um curso inteiro.</h2>
-  <p>Isso é só uma parte do que se estuda em Comunicação na UTFPR. O resto a gente te conta pessoalmente.</p>
+  <p>Isso é só uma parte do que se estuda em Comunicação Organizacional na UTFPR. O resto a gente te conta pessoalmente.</p>
   <div class="acoes">
     <a id="cta" href="#" target="_blank" rel="noopener">Conhecer o curso</a>
     <button id="denovo">Embaralhar de novo</button>

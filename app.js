@@ -1,4 +1,4 @@
-/* Tarô do Curso de Comunicação — UTFPR
+/* Tarô do Curso de Comunicação Organizacional · UTFPR
    Sem dependências. Toda a animação é transform + opacity (compositor). */
 
 const RAZAO   = 0.7074;          // largura / altura da arte
@@ -108,7 +108,7 @@ function medir(){
 }
 
 /* a carta aberta encolhe o quanto for preciso pro texto daquela carta caber
-   sem rolagem — o que mudou foi a tela ou o tamanho do texto, não o layout */
+   sem rolagem. O que varia é a tela e o tamanho do texto, não o layout */
 function ajustarHero(){
   const sobra = leitura.scrollHeight - leitura.clientHeight;
   if (sobra <= 0) return;
@@ -237,7 +237,7 @@ function placar(){
   barra.style.width = (n / t * 100) + '%';
   guia.lastChild.textContent = n === 0 ? 'Deslize e escolha uma carta'
     : n === t ? 'Você tirou todas as cartas'
-    : `Escolha outra — faltam ${t - n}`;
+    : `Escolha outra. Faltam ${t - n}`;
 }
 
 /* ── escolher deslizando o dedo pelo leque ───────────────────── */
