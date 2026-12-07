@@ -58,17 +58,9 @@ img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none
   padding:calc(env(safe-area-inset-top, 0px) + 26px) 22px calc(env(safe-area-inset-bottom, 0px) + 12px);
   pointer-events:none}
 header{text-align:center;width:100%;max-width:30rem;min-width:0;margin-inline:auto;transition:margin-top .6s var(--ease)}
-.kicker{
-  font-family:var(--rotulo);font-weight:500;font-size:clamp(.6rem,2.8vw,.7rem);letter-spacing:.34em;
-  text-transform:uppercase;color:var(--ouro);display:flex;align-items:center;gap:.95em;
-  justify-content:center;white-space:nowrap;max-width:100%
-}
-.kicker::before,.kicker::after{content:"";height:1px;flex:0 1 auto;width:clamp(14px,7vw,54px);
-  background:linear-gradient(90deg,transparent,var(--ouro-fraco),var(--ouro))}
-.kicker::after{background:linear-gradient(90deg,var(--ouro),var(--ouro-fraco),transparent)}
 h1{
   font-family:var(--titulo);font-weight:400;font-size:clamp(.95rem,4.85vw,1.5rem);
-  line-height:1.42;margin-top:.9rem;letter-spacing:.005em;text-wrap:balance;
+  line-height:1.42;margin-top:0;letter-spacing:.005em;text-wrap:balance;
   text-shadow:0 2px 18px rgba(0,0,0,.6)
 }
 h1 b{font-weight:inherit;white-space:nowrap}
@@ -235,7 +227,6 @@ h1 em{
 
 <div id="palco">
   <header>
-    <p class="kicker">UTFPR &middot; Curitiba</p>
     <h1>Venha saber <em>o que se aprende</em> no curso de <b>Comunicação Organizacional</b></h1>
     <p class="guia" id="guia"><span class="ponto"></span>Deslize e escolha uma carta</p>
   </header>
